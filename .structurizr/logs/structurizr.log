@@ -1,0 +1,28 @@
+2026-12-18T10:14:42.718Z  INFO 1 --- [main] com.structurizr.server.Local             : ***********************************************************************************
+2026-12-18T10:14:42.747Z  INFO 1 --- [main] com.structurizr.server.Local             :   _____ _                   _              _          
+2026-12-18T10:14:42.749Z  INFO 1 --- [main] com.structurizr.server.Local             :  / ____| |                 | |            (_)         
+2026-12-18T10:14:42.751Z  INFO 1 --- [main] com.structurizr.server.Local             : | (___ | |_ _ __ _   _  ___| |_ _   _ _ __ _ _____ __ 
+2026-12-18T10:14:42.754Z  INFO 1 --- [main] com.structurizr.server.Local             :  \___ \| __| '__| | | |/ __| __| | | | '__| |_  / '__|
+2026-12-18T10:14:42.756Z  INFO 1 --- [main] com.structurizr.server.Local             :  ____) | |_| |  | |_| | (__| |_| |_| | |  | |/ /| |   
+2026-12-18T10:14:42.759Z  INFO 1 --- [main] com.structurizr.server.Local             : |_____/ \__|_|   \__,_|\___|\__|\__,_|_|  |_/___|_|   
+2026-12-18T10:14:42.762Z  INFO 1 --- [main] com.structurizr.server.Local             :                                                       
+2026-12-18T10:14:42.765Z  INFO 1 --- [main] com.structurizr.server.Local             : Local v2026.10.26
+2026-12-18T10:14:42.767Z  INFO 1 --- [main] com.structurizr.server.Local             : ***********************************************************************************
+2026-12-18T10:14:42.771Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.authentication: none
+2026-12-18T10:14:42.773Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.autorefreshinterval: 0
+2026-12-18T10:14:42.776Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.autosaveinterval: 5000
+2026-12-18T10:14:42.778Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.cache: none
+2026-12-18T10:14:42.780Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.data: file
+2026-12-18T10:14:42.783Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.datadirectory: /usr/local/structurizr
+2026-12-18T10:14:42.785Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.debug: false
+2026-12-18T10:14:42.794Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.editable: true
+2026-12-18T10:14:42.796Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.logging.filename: /usr/local/structurizr/.structurizr/logs/structurizr.log
+2026-12-18T10:14:42.800Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.network.timeout: 60000
+2026-12-18T10:14:42.802Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.network.urls.allowed: .*
+2026-12-18T10:14:42.810Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.search: lucene
+2026-12-18T10:14:42.814Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.themes: /usr/local/structurizr/themes/
+2026-12-18T10:14:42.817Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.workspace.maxsize: 1MB
+2026-12-18T10:14:42.823Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.workspace.threads: 10
+2026-12-18T10:14:42.827Z  INFO 1 --- [main] com.structurizr.server.Local             :  - structurizr.workspaces: 1
+2026-12-18T10:14:42.829Z  INFO 1 --- [main] com.structurizr.server.Local             : ***********************************************************************************
+2026-12-18T10:14:42.831Z  INFO 1 --- [main] com.structurizr.server.Local             : Themes:

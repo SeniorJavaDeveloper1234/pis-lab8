@@ -1,0 +1,1338 @@
+{
+  "configuration" : { },
+  "description" : "Модель C4 системи автоматичного розпізнавання небезпечних об'єктів у відеопотоках (ЛР № 8)",
+  "documentation" : { },
+  "id" : 1,
+  "lastModifiedDate" : "2026-12-18T10:14:55Z",
+  "model" : {
+    "deploymentNodes" : [ {
+      "containerInstances" : [ {
+        "containerId" : "9",
+        "environment" : "Production",
+        "id" : "72",
+        "instanceId" : 1,
+        "properties" : {
+          "structurizr.dsl.identifier" : "webInst"
+        },
+        "relationships" : [ {
+          "description" : "Викликає API з токеном, отримує сповіщення",
+          "destinationId" : "78",
+          "id" : "79",
+          "linkedRelationshipId" : "39",
+          "sourceId" : "72",
+          "technology" : "JSON/HTTPS, WebSocket"
+        }, {
+          "description" : "Завантажує SPA, надсилає запити й WebSocket",
+          "destinationId" : "77",
+          "id" : "95",
+          "sourceId" : "72",
+          "tags" : "Relationship",
+          "technology" : "HTTPS/WSS, порт 443"
+        } ],
+        "tags" : "Container Instance"
+      } ],
+      "environment" : "Production",
+      "id" : "71",
+      "instances" : "1",
+      "name" : "Робоча станція центру моніторингу",
+      "properties" : {
+        "structurizr.dsl.identifier" : "385056d5-af79-4076-8726-e3d343efbb86"
+      },
+      "tags" : "Element,Deployment Node",
+      "technology" : "Windows 11, веб-браузер Chromium"
+    }, {
+      "environment" : "Production",
+      "id" : "73",
+      "instances" : "1",
+      "name" : "Мережа відеоспостереження",
+      "properties" : {
+        "structurizr.dsl.identifier" : "5e1f8f9e-eb11-4598-8d55-08f523a03d96"
+      },
+      "softwareSystemInstances" : [ {
+        "environment" : "Production",
+        "id" : "74",
+        "instanceId" : 1,
+        "properties" : {
+          "structurizr.dsl.identifier" : "vmsInst"
+        },
+        "softwareSystemId" : "5",
+        "tags" : "Software System Instance"
+      } ],
+      "tags" : "Element,Deployment Node",
+      "technology" : "IP-камери, окрема VLAN"
+    }, {
+      "children" : [ {
+        "containerInstances" : [ {
+          "containerId" : "10",
+          "environment" : "Production",
+          "id" : "78",
+          "instanceId" : 1,
+          "properties" : {
+            "structurizr.dsl.identifier" : "apiInst"
+          },
+          "relationships" : [ {
+            "description" : "Отримує події сповіщень, публікує зміни конфігурації",
+            "destinationId" : "80",
+            "id" : "81",
+            "linkedRelationshipId" : "43",
+            "sourceId" : "78",
+            "technology" : "Redis Streams"
+          }, {
+            "description" : "Читає й записує дані",
+            "destinationId" : "88",
+            "id" : "89",
+            "linkedRelationshipId" : "41",
+            "sourceId" : "78",
+            "technology" : "SQL/TCP"
+          }, {
+            "description" : "Читає відеодокази",
+            "destinationId" : "92",
+            "id" : "93",
+            "linkedRelationshipId" : "42",
+            "sourceId" : "78",
+            "technology" : "S3 API/HTTPS"
+          } ],
+          "tags" : "Container Instance"
+        }, {
+          "containerId" : "27",
+          "environment" : "Production",
+          "id" : "80",
+          "instanceId" : 1,
+          "properties" : {
+            "structurizr.dsl.identifier" : "brokerInst"
+          },
+          "tags" : "Container Instance"
+        } ],
+        "environment" : "Production",
+        "id" : "76",
+        "infrastructureNodes" : [ {
+          "description" : "TLS, роздача SPA, маршрутизація /api і /ws",
+          "environment" : "Production",
+          "id" : "77",
+          "name" : "Зворотний проксі",
+          "properties" : {
+            "structurizr.dsl.identifier" : "proxy"
+          },
+          "relationships" : [ {
+            "description" : "Передає запити до API",
+            "destinationId" : "78",
+            "id" : "96",
+            "sourceId" : "77",
+            "tags" : "Relationship",
+            "technology" : "HTTP, порт 8000"
+          } ],
+          "tags" : "Element,Infrastructure Node",
+          "technology" : "nginx"
+        } ],
+        "instances" : "1",
+        "name" : "Сервер застосунків",
+        "properties" : {
+          "structurizr.dsl.identifier" : "8c6fa01b-28a2-4822-b596-6cc45f03a352"
+        },
+        "tags" : "Element,Deployment Node",
+        "technology" : "Ubuntu Server 24.04 LTS, Docker Engine"
+      }, {
+        "containerInstances" : [ {
+          "containerId" : "24",
+          "environment" : "Production",
+          "id" : "83",
+          "instanceId" : 1,
+          "properties" : {
+            "structurizr.dsl.identifier" : "analyzerInst"
+          },
+          "relationships" : [ {
+            "description" : "Отримує відеопотоки",
+            "destinationId" : "74",
+            "id" : "84",
+            "linkedRelationshipId" : "45",
+            "sourceId" : "83",
+            "technology" : "RTSP/ONVIF"
+          }, {
+            "description" : "Публікує події сповіщень, отримує зміни конфігурації",
+            "destinationId" : "80",
+            "id" : "85",
+            "linkedRelationshipId" : "48",
+            "sourceId" : "83",
+            "technology" : "Redis Streams"
+          }, {
+            "description" : "Читає конфігурацію зон і порогів, записує сповіщення",
+            "destinationId" : "88",
+            "id" : "90",
+            "linkedRelationshipId" : "46",
+            "sourceId" : "83",
+            "technology" : "SQL/TCP"
+          }, {
+            "description" : "Записує зашифровані відеофрагменти",
+            "destinationId" : "92",
+            "id" : "94",
+            "linkedRelationshipId" : "47",
+            "sourceId" : "83",
+            "technology" : "S3 API/HTTPS"
+          } ],
+          "tags" : "Container Instance"
+        } ],
+        "environment" : "Production",
+        "id" : "82",
+        "instances" : "2",
+        "name" : "GPU-сервер аналізу",
+        "properties" : {
+          "structurizr.dsl.identifier" : "be99ccfa-889e-44ca-94fd-ec6288e2af4a"
+        },
+        "tags" : "Element,Deployment Node,",
+        "technology" : "Ubuntu Server 24.04 LTS, NVIDIA GPU, Docker + NVIDIA Container Toolkit"
+      }, {
+        "children" : [ {
+          "containerInstances" : [ {
+            "containerId" : "25",
+            "environment" : "Production",
+            "id" : "88",
+            "instanceId" : 1,
+            "properties" : {
+              "structurizr.dsl.identifier" : "dbInst"
+            },
+            "tags" : "Container Instance"
+          } ],
+          "environment" : "Production",
+          "id" : "87",
+          "instances" : "1",
+          "name" : "СКБД",
+          "properties" : {
+            "structurizr.dsl.identifier" : "4563daa2-842d-418e-914a-33529833e8a9"
+          },
+          "tags" : "Element,Deployment Node",
+          "technology" : "MySQL 8.0 Community Server"
+        } ],
+        "environment" : "Production",
+        "id" : "86",
+        "instances" : "1",
+        "name" : "Сервер бази даних",
+        "properties" : {
+          "structurizr.dsl.identifier" : "99fc37a9-109e-4745-8e69-c05020020195"
+        },
+        "tags" : "Element,Deployment Node",
+        "technology" : "Ubuntu Server 24.04 LTS"
+      }, {
+        "containerInstances" : [ {
+          "containerId" : "26",
+          "environment" : "Production",
+          "id" : "92",
+          "instanceId" : 1,
+          "properties" : {
+            "structurizr.dsl.identifier" : "evidenceInst"
+          },
+          "tags" : "Container Instance"
+        } ],
+        "environment" : "Production",
+        "id" : "91",
+        "instances" : "1",
+        "name" : "Сховище даних",
+        "properties" : {
+          "structurizr.dsl.identifier" : "81c71fcc-cf6d-4068-ae9e-95f932b2167f"
+        },
+        "tags" : "Element,Deployment Node",
+        "technology" : "NAS, RAID 6, MinIO Server"
+      } ],
+      "environment" : "Production",
+      "id" : "75",
+      "instances" : "1",
+      "name" : "Серверна закладу",
+      "properties" : {
+        "structurizr.dsl.identifier" : "c935e960-3c8e-4966-b8b1-41c70cfa2464"
+      },
+      "tags" : "Element,Deployment Node",
+      "technology" : "Локальна мережа закладу"
+    } ],
+    "people" : [ {
+      "description" : "Перевіряє сповіщення за відеодоказом, фіксує рішення, ескалює інциденти",
+      "id" : "1",
+      "name" : "Оператор служби безпеки",
+      "properties" : {
+        "structurizr.dsl.identifier" : "operator"
+      },
+      "relationships" : [ {
+        "description" : "Отримує сповіщення, перевіряє їх і ескалює інциденти",
+        "destinationId" : "8",
+        "id" : "28",
+        "sourceId" : "1",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Перевіряє й ескалює сповіщення",
+        "destinationId" : "9",
+        "id" : "35",
+        "sourceId" : "1",
+        "tags" : "Relationship",
+        "technology" : "HTTPS"
+      } ],
+      "tags" : "Element,Person"
+    }, {
+      "description" : "Реєструє камери, задає зони детекції, пороги чутливості й ролі",
+      "id" : "2",
+      "name" : "Адміністратор системи",
+      "properties" : {
+        "structurizr.dsl.identifier" : "admin"
+      },
+      "relationships" : [ {
+        "description" : "Налаштовує камери, зони, пороги й ролі",
+        "destinationId" : "8",
+        "id" : "29",
+        "sourceId" : "2",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Налаштовує систему",
+        "destinationId" : "9",
+        "id" : "36",
+        "sourceId" : "2",
+        "tags" : "Relationship",
+        "technology" : "HTTPS"
+      } ],
+      "tags" : "Element,Person"
+    }, {
+      "description" : "Переглядає журнал інцидентів і формує звіти",
+      "id" : "3",
+      "name" : "Керівник служби безпеки",
+      "properties" : {
+        "structurizr.dsl.identifier" : "head"
+      },
+      "relationships" : [ {
+        "description" : "Переглядає журнал інцидентів і звіти",
+        "destinationId" : "8",
+        "id" : "30",
+        "sourceId" : "3",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Переглядає журнал і звіти",
+        "destinationId" : "9",
+        "id" : "37",
+        "sourceId" : "3",
+        "tags" : "Relationship",
+        "technology" : "HTTPS"
+      } ],
+      "tags" : "Element,Person"
+    }, {
+      "description" : "Отримує повідомлення про підтверджений інцидент поза Системою",
+      "id" : "4",
+      "name" : "Група реагування",
+      "properties" : {
+        "structurizr.dsl.identifier" : "responseTeam"
+      },
+      "tags" : "Element,Person"
+    } ],
+    "softwareSystems" : [ {
+      "description" : "IP-камери, що надають відеопотоки",
+      "documentation" : { },
+      "id" : "5",
+      "name" : "Система відеоспостереження закладу",
+      "properties" : {
+        "structurizr.dsl.identifier" : "vms"
+      },
+      "tags" : "Element,Software System,External"
+    }, {
+      "description" : "Доставляє SMS, Email і push-повідомлення",
+      "documentation" : { },
+      "id" : "6",
+      "name" : "Сервіс сповіщень",
+      "properties" : {
+        "structurizr.dsl.identifier" : "notify"
+      },
+      "relationships" : [ {
+        "description" : "Доставляє повідомлення про інцидент",
+        "destinationId" : "4",
+        "id" : "34",
+        "sourceId" : "6",
+        "tags" : "Relationship"
+      } ],
+      "tags" : "Element,Software System,External"
+    }, {
+      "description" : "Перевіряє облікові дані працівників",
+      "documentation" : { },
+      "id" : "7",
+      "name" : "Служба автентифікації закладу",
+      "properties" : {
+        "structurizr.dsl.identifier" : "sso"
+      },
+      "tags" : "Element,Software System,External"
+    }, {
+      "containers" : [ {
+        "description" : "Панель оператора, налаштування адміністратора, журнал і звіти",
+        "documentation" : { },
+        "id" : "9",
+        "name" : "Веб-панель",
+        "properties" : {
+          "structurizr.dsl.identifier" : "web"
+        },
+        "relationships" : [ {
+          "description" : "Перенаправляє користувача на вхід",
+          "destinationId" : "7",
+          "id" : "38",
+          "sourceId" : "9",
+          "tags" : "Relationship",
+          "technology" : "OIDC/HTTPS"
+        }, {
+          "description" : "Викликає API з токеном, отримує сповіщення",
+          "destinationId" : "10",
+          "id" : "39",
+          "sourceId" : "9",
+          "tags" : "Relationship",
+          "technology" : "JSON/HTTPS, WebSocket"
+        }, {
+          "description" : "Надсилає запити з токеном доступу",
+          "destinationId" : "11",
+          "id" : "49",
+          "sourceId" : "9",
+          "tags" : "Relationship",
+          "technology" : "JSON/HTTPS"
+        }, {
+          "description" : "Тримає з'єднання панелі",
+          "destinationId" : "15",
+          "id" : "50",
+          "sourceId" : "9",
+          "tags" : "Relationship",
+          "technology" : "WebSocket/TLS"
+        } ],
+        "tags" : "Element,Container,Browser",
+        "technology" : "TypeScript, React (SPA)"
+      }, {
+        "components" : [ {
+          "description" : "Перевіряє токен OIDC і право ролі (UC-01, QR-03)",
+          "documentation" : { },
+          "group" : "Шар представлення",
+          "id" : "11",
+          "name" : "Фільтр автентифікації",
+          "properties" : {
+            "structurizr.dsl.identifier" : "authFilter"
+          },
+          "relationships" : [ {
+            "description" : "Отримує відкриті ключі",
+            "destinationId" : "7",
+            "id" : "51",
+            "sourceId" : "11",
+            "tags" : "Relationship",
+            "technology" : "OIDC/HTTPS (JWKS)"
+          }, {
+            "description" : "Передає запит оператора",
+            "destinationId" : "12",
+            "id" : "52",
+            "sourceId" : "11",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Передає запит адміністратора",
+            "destinationId" : "13",
+            "id" : "53",
+            "sourceId" : "11",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Передає запит керівника",
+            "destinationId" : "14",
+            "id" : "54",
+            "sourceId" : "11",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "FastAPI dependency, PyJWT"
+        }, {
+          "description" : "Запити верифікації, перегляду доказу й ескалації (UC-07...UC-09)",
+          "documentation" : { },
+          "group" : "Шар представлення",
+          "id" : "12",
+          "name" : "Контролер сповіщень",
+          "properties" : {
+            "structurizr.dsl.identifier" : "alertCtl"
+          },
+          "relationships" : [ {
+            "description" : "Викликає UC-07, UC-08",
+            "destinationId" : "16",
+            "id" : "55",
+            "sourceId" : "12",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Викликає UC-09",
+            "destinationId" : "17",
+            "id" : "56",
+            "sourceId" : "12",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "FastAPI router"
+        }, {
+          "description" : "Камери, зони, пороги, ролі (UC-02...UC-05)",
+          "documentation" : { },
+          "group" : "Шар представлення",
+          "id" : "13",
+          "name" : "Контролер конфігурації",
+          "properties" : {
+            "structurizr.dsl.identifier" : "configCtl"
+          },
+          "relationships" : [ {
+            "description" : "Викликає UC-02...UC-05",
+            "destinationId" : "18",
+            "id" : "57",
+            "sourceId" : "13",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "FastAPI router"
+        }, {
+          "description" : "Журнал інцидентів і звіти за період (UC-10, UC-11)",
+          "documentation" : { },
+          "group" : "Шар представлення",
+          "id" : "14",
+          "name" : "Контролер журналу й звітів",
+          "properties" : {
+            "structurizr.dsl.identifier" : "reportCtl"
+          },
+          "relationships" : [ {
+            "description" : "Викликає UC-10, UC-11",
+            "destinationId" : "19",
+            "id" : "58",
+            "sourceId" : "14",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "FastAPI router"
+        }, {
+          "description" : "Надсилає на панель нові сповіщення й статуси (FR-07)",
+          "documentation" : { },
+          "group" : "Шар представлення",
+          "id" : "15",
+          "name" : "WebSocket-шлюз панелі",
+          "properties" : {
+            "structurizr.dsl.identifier" : "wsGateway"
+          },
+          "tags" : "Element,Component",
+          "technology" : "FastAPI WebSocket"
+        }, {
+          "description" : "Сценарії UC-07, UC-08; доменні класи Сповіщення, Верифікація",
+          "documentation" : { },
+          "group" : "Шар застосунку й домену",
+          "id" : "16",
+          "name" : "Керування верифікацією",
+          "properties" : {
+            "structurizr.dsl.identifier" : "verifyMgr"
+          },
+          "relationships" : [ {
+            "description" : "Читає й зберігає агрегат «Сповіщення»",
+            "destinationId" : "20",
+            "id" : "59",
+            "sourceId" : "16",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Отримує відеофрагмент",
+            "destinationId" : "21",
+            "id" : "60",
+            "sourceId" : "16",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Python-модуль"
+        }, {
+          "description" : "Сценарій UC-09: повтори доставки в межах 10 с; клас Ескалація",
+          "documentation" : { },
+          "group" : "Шар застосунку й домену",
+          "id" : "17",
+          "name" : "Керування ескалацією",
+          "properties" : {
+            "structurizr.dsl.identifier" : "escalationMgr"
+          },
+          "relationships" : [ {
+            "description" : "Читає сповіщення й групу, зберігає ескалацію",
+            "destinationId" : "20",
+            "id" : "61",
+            "sourceId" : "17",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Надсилає повідомлення групі",
+            "destinationId" : "22",
+            "id" : "62",
+            "sourceId" : "17",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Python-модуль"
+        }, {
+          "description" : "Зміни камер, зон, порогів і ролей із записом аудиту (QR-04)",
+          "documentation" : { },
+          "group" : "Шар застосунку й домену",
+          "id" : "18",
+          "name" : "Сервіс конфігурації",
+          "properties" : {
+            "structurizr.dsl.identifier" : "configSvc"
+          },
+          "relationships" : [ {
+            "description" : "Зберігає конфігурацію й записи аудиту",
+            "destinationId" : "20",
+            "id" : "63",
+            "sourceId" : "18",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Повідомляє про зміну конфігурації",
+            "destinationId" : "23",
+            "id" : "64",
+            "sourceId" : "18",
+            "tags" : "Relationship,Async"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Python-модуль"
+        }, {
+          "description" : "Вибірка інцидентів і агрегування за період",
+          "documentation" : { },
+          "group" : "Шар застосунку й домену",
+          "id" : "19",
+          "name" : "Сервіс журналу й звітів",
+          "properties" : {
+            "structurizr.dsl.identifier" : "reportSvc"
+          },
+          "relationships" : [ {
+            "description" : "Читає журнал за період",
+            "destinationId" : "20",
+            "id" : "65",
+            "sourceId" : "19",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Python-модуль"
+        }, {
+          "description" : "Реалізують ІРепозиторійСповіщень, ІРепозиторійГрупРеагування та репозиторії конфігурації (патерн Repository)",
+          "documentation" : { },
+          "group" : "Шар інфраструктури",
+          "id" : "20",
+          "name" : "Репозиторії MySQL",
+          "properties" : {
+            "structurizr.dsl.identifier" : "repos"
+          },
+          "relationships" : [ {
+            "description" : "Читає й записує дані",
+            "destinationId" : "25",
+            "id" : "67",
+            "sourceId" : "20",
+            "tags" : "Relationship",
+            "technology" : "SQL/TCP"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "SQLAlchemy"
+        }, {
+          "description" : "Реалізує ІСховищеДоказів: читає, розшифровує фрагмент і перевіряє sha256 (патерн Adapter)",
+          "documentation" : { },
+          "group" : "Шар інфраструктури",
+          "id" : "21",
+          "name" : "Адаптер сховища доказів",
+          "properties" : {
+            "structurizr.dsl.identifier" : "evidenceAdapter"
+          },
+          "relationships" : [ {
+            "description" : "Читає зашифрований фрагмент",
+            "destinationId" : "26",
+            "id" : "68",
+            "sourceId" : "21",
+            "tags" : "Relationship",
+            "technology" : "S3 API/HTTPS"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Python, boto3, cryptography"
+        }, {
+          "description" : "Реалізує ІСповіщенняГрупи: виклик API сервісу сповіщень (патерн Adapter)",
+          "documentation" : { },
+          "group" : "Шар інфраструктури",
+          "id" : "22",
+          "name" : "Адаптер сервісу сповіщень",
+          "properties" : {
+            "structurizr.dsl.identifier" : "notifyAdapter"
+          },
+          "relationships" : [ {
+            "description" : "Надсилає повідомлення",
+            "destinationId" : "6",
+            "id" : "69",
+            "sourceId" : "22",
+            "tags" : "Relationship",
+            "technology" : "JSON/HTTPS"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Python, httpx"
+        }, {
+          "description" : "Отримує події нових сповіщень, публікує зміни конфігурації",
+          "documentation" : { },
+          "group" : "Шар інфраструктури",
+          "id" : "23",
+          "name" : "Адаптер подій",
+          "properties" : {
+            "structurizr.dsl.identifier" : "eventAdapter"
+          },
+          "relationships" : [ {
+            "description" : "Передає нове сповіщення на панель",
+            "destinationId" : "15",
+            "id" : "66",
+            "sourceId" : "23",
+            "tags" : "Relationship,Async"
+          }, {
+            "description" : "Отримує й публікує події",
+            "destinationId" : "27",
+            "id" : "70",
+            "sourceId" : "23",
+            "tags" : "Relationship,Async",
+            "technology" : "Redis Streams"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Python, redis-py"
+        } ],
+        "description" : "Логіка прецедентів UC-01...UC-05, UC-07...UC-11, авторизація запитів, доставка сповіщень на панель",
+        "documentation" : { },
+        "id" : "10",
+        "name" : "СРНО API",
+        "properties" : {
+          "structurizr.dsl.identifier" : "api"
+        },
+        "relationships" : [ {
+          "description" : "Отримує ключі перевірки токенів",
+          "destinationId" : "7",
+          "id" : "40",
+          "sourceId" : "10",
+          "tags" : "Relationship",
+          "technology" : "OIDC/HTTPS (JWKS)"
+        }, {
+          "description" : "Читає й записує дані",
+          "destinationId" : "25",
+          "id" : "41",
+          "sourceId" : "10",
+          "tags" : "Relationship",
+          "technology" : "SQL/TCP"
+        }, {
+          "description" : "Читає відеодокази",
+          "destinationId" : "26",
+          "id" : "42",
+          "sourceId" : "10",
+          "tags" : "Relationship",
+          "technology" : "S3 API/HTTPS"
+        }, {
+          "description" : "Отримує події сповіщень, публікує зміни конфігурації",
+          "destinationId" : "27",
+          "id" : "43",
+          "sourceId" : "10",
+          "tags" : "Relationship,Async",
+          "technology" : "Redis Streams"
+        }, {
+          "description" : "Надсилає повідомлення групі реагування",
+          "destinationId" : "6",
+          "id" : "44",
+          "sourceId" : "10",
+          "tags" : "Relationship",
+          "technology" : "JSON/HTTPS"
+        } ],
+        "tags" : "Element,Container",
+        "technology" : "Python, FastAPI"
+      }, {
+        "description" : "Приймає відеопотоки, обмежує кадри зонами, розпізнає об'єкти, формує сповіщення й відеодоказ (UC-06)",
+        "documentation" : { },
+        "id" : "24",
+        "name" : "Сервіс аналізу відео",
+        "properties" : {
+          "structurizr.dsl.identifier" : "analyzer"
+        },
+        "relationships" : [ {
+          "description" : "Отримує відеопотоки",
+          "destinationId" : "5",
+          "id" : "45",
+          "sourceId" : "24",
+          "tags" : "Relationship",
+          "technology" : "RTSP/ONVIF"
+        }, {
+          "description" : "Читає конфігурацію зон і порогів, записує сповіщення",
+          "destinationId" : "25",
+          "id" : "46",
+          "sourceId" : "24",
+          "tags" : "Relationship",
+          "technology" : "SQL/TCP"
+        }, {
+          "description" : "Записує зашифровані відеофрагменти",
+          "destinationId" : "26",
+          "id" : "47",
+          "sourceId" : "24",
+          "tags" : "Relationship",
+          "technology" : "S3 API/HTTPS"
+        }, {
+          "description" : "Публікує події сповіщень, отримує зміни конфігурації",
+          "destinationId" : "27",
+          "id" : "48",
+          "sourceId" : "24",
+          "tags" : "Relationship,Async",
+          "technology" : "Redis Streams"
+        } ],
+        "tags" : "Element,Container",
+        "technology" : "Python, OpenCV, PyTorch (YOLO), CUDA"
+      }, {
+        "description" : "12 таблиць ЛР № 4: role, app_user, camera, detection_zone, object_category, zone_threshold, alert, video_evidence, verification, response_group, escalation, audit_record",
+        "documentation" : { },
+        "id" : "25",
+        "name" : "База даних srno",
+        "properties" : {
+          "structurizr.dsl.identifier" : "db"
+        },
+        "tags" : "Element,Container,Database",
+        "technology" : "MySQL 8.0"
+      }, {
+        "description" : "Зашифровані відеофрагменти й кадри з виділеним об'єктом",
+        "documentation" : { },
+        "id" : "26",
+        "name" : "Сховище відеодоказів",
+        "properties" : {
+          "structurizr.dsl.identifier" : "evidence"
+        },
+        "tags" : "Element,Container,Database",
+        "technology" : "MinIO (S3-сумісне), AES-256-GCM"
+      }, {
+        "description" : "Потоки подій «сповіщення створено» та «конфігурацію змінено»",
+        "documentation" : { },
+        "id" : "27",
+        "name" : "Брокер подій",
+        "properties" : {
+          "structurizr.dsl.identifier" : "broker"
+        },
+        "tags" : "Element,Container,Queue",
+        "technology" : "Redis Streams"
+      } ],
+      "description" : "Автоматичне виявлення зброї та залишених предметів у відеопотоках, сповіщення оператора, ескалація й облік інцидентів",
+      "documentation" : { },
+      "id" : "8",
+      "name" : "СРНО",
+      "properties" : {
+        "structurizr.dsl.identifier" : "srno"
+      },
+      "relationships" : [ {
+        "description" : "Отримує відеопотоки камер",
+        "destinationId" : "5",
+        "id" : "31",
+        "sourceId" : "8",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Перевіряє облікові дані користувачів",
+        "destinationId" : "7",
+        "id" : "32",
+        "sourceId" : "8",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Надсилає повідомлення про підтверджені інциденти",
+        "destinationId" : "6",
+        "id" : "33",
+        "sourceId" : "8",
+        "tags" : "Relationship"
+      } ],
+      "tags" : "Element,Software System"
+    } ]
+  },
+  "name" : "СРНО",
+  "properties" : {
+    "structurizr.inspection.error" : "33",
+    "structurizr.dsl" : "d29ya3NwYWNlICLQodCg0J3QniIgItCc0L7QtNC10LvRjCBDNCDRgdC40YHRgtC10LzQuCDQsNCy0YLQvtC80LDRgtC40YfQvdC+0LPQviDRgNC+0LfQv9GW0LfQvdCw0LLQsNC90L3RjyDQvdC10LHQtdC30L/QtdGH0L3QuNGFINC+0LEn0ZTQutGC0ZbQsiDRgyDQstGW0LTQtdC+0L/QvtGC0L7QutCw0YUgKNCb0KAg4oSWIDgpIiB7CgogICAgIWltcGxpZWRSZWxhdGlvbnNoaXBzIGZhbHNlCgogICAgbW9kZWwgewoKICAgICAgICAvLyDQntGB0L7QsdC4IC0g0LDQutGC0L7RgNC4INCb0KAg4oSWIDYg0ZYg0L7RgtGA0LjQvNGD0LLQsNGHINC/0L7QstGW0LTQvtC80LvQtdC90YwKICAgICAgICBvcGVyYXRvciA9IHBlcnNvbiAi0J7Qv9C10YDQsNGC0L7RgCDRgdC70YPQttCx0Lgg0LHQtdC30L/QtdC60LgiICLQn9C10YDQtdCy0ZbRgNGP0ZQg0YHQv9C+0LLRltGJ0LXQvdC90Y8g0LfQsCDQstGW0LTQtdC+0LTQvtC60LDQt9C+0LwsINGE0ZbQutGB0YPRlCDRgNGW0YjQtdC90L3Rjywg0LXRgdC60LDQu9GO0ZQg0ZbQvdGG0LjQtNC10L3RgtC4IgogICAgICAgIGFkbWluID0gcGVyc29uICLQkNC00LzRltC90ZbRgdGC0YDQsNGC0L7RgCDRgdC40YHRgtC10LzQuCIgItCg0LXRlNGB0YLRgNGD0ZQg0LrQsNC80LXRgNC4LCDQt9Cw0LTQsNGUINC30L7QvdC4INC00LXRgtC10LrRhtGW0ZcsINC/0L7RgNC+0LPQuCDRh9GD0YLQu9C40LLQvtGB0YLRliDQuSDRgNC+0LvRliIKICAgICAgICBoZWFkID0gcGVyc29uICLQmtC10YDRltCy0L3QuNC6INGB0LvRg9C20LHQuCDQsdC10LfQv9C10LrQuCIgItCf0LXRgNC10LPQu9GP0LTQsNGUINC20YPRgNC90LDQuyDRltC90YbQuNC00LXQvdGC0ZbQsiDRliDRhNC+0YDQvNGD0ZQg0LfQstGW0YLQuCIKICAgICAgICByZXNwb25zZVRlYW0gPSBwZXJzb24gItCT0YDRg9C/0LAg0YDQtdCw0LPRg9Cy0LDQvdC90Y8iICLQntGC0YDQuNC80YPRlCDQv9C+0LLRltC00L7QvNC70LXQvdC90Y8g0L/RgNC+INC/0ZbQtNGC0LLQtdGA0LTQttC10L3QuNC5INGW0L3RhtC40LTQtdC90YIg0L/QvtC30LAg0KHQuNGB0YLQtdC80L7RjiIKCiAgICAgICAgLy8g0JfQvtCy0L3RltGI0L3RliDRgdC40YHRgtC10LzQuCAtINC00YDRg9Cz0L7RgNGP0LTQvdGWINCw0LrRgtC+0YDQuCDQm9CgIOKEliA2IChFUy0wMS4uLkVTLTAzKQogICAgICAgIHZtcyA9IHNvZnR3YXJlU3lzdGVtICLQodC40YHRgtC10LzQsCDQstGW0LTQtdC+0YHQv9C+0YHRgtC10YDQtdC20LXQvdC90Y8g0LfQsNC60LvQsNC00YMiICJJUC3QutCw0LzQtdGA0LgsINGJ0L4g0L3QsNC00LDRjtGC0Ywg0LLRltC00LXQvtC/0L7RgtC+0LrQuCIgIkV4dGVybmFsIgogICAgICAgIG5vdGlmeSA9IHNvZnR3YXJlU3lzdGVtICLQodC10YDQstGW0YEg0YHQv9C+0LLRltGJ0LXQvdGMIiAi0JTQvtGB0YLQsNCy0LvRj9GUIFNNUywgRW1haWwg0ZYgcHVzaC3Qv9C+0LLRltC00L7QvNC70LXQvdC90Y8iICJFeHRlcm5hbCIKICAgICAgICBzc28gPSBzb2Z0d2FyZVN5c3RlbSAi0KHQu9GD0LbQsdCwINCw0LLRgtC10L3RgtC40YTRltC60LDRhtGW0Zcg0LfQsNC60LvQsNC00YMiICLQn9C10YDQtdCy0ZbRgNGP0ZQg0L7QsdC70ZbQutC+0LLRliDQtNCw0L3RliDQv9GA0LDRhtGW0LLQvdC40LrRltCyIiAiRXh0ZXJuYWwiCgogICAgICAgIHNybm8gPSBzb2Z0d2FyZVN5c3RlbSAi0KHQoNCd0J4iICLQkNCy0YLQvtC80LDRgtC40YfQvdC1INCy0LjRj9Cy0LvQtdC90L3RjyDQt9Cx0YDQvtGXINGC0LAg0LfQsNC70LjRiNC10L3QuNGFINC/0YDQtdC00LzQtdGC0ZbQsiDRgyDQstGW0LTQtdC+0L/QvtGC0L7QutCw0YUsINGB0L/QvtCy0ZbRidC10L3QvdGPINC+0L/QtdGA0LDRgtC+0YDQsCwg0LXRgdC60LDQu9Cw0YbRltGPINC5INC+0LHQu9GW0Log0ZbQvdGG0LjQtNC10L3RgtGW0LIiIHsKCiAgICAgICAgICAgIHdlYiA9IGNvbnRhaW5lciAi0JLQtdCxLdC/0LDQvdC10LvRjCIgItCf0LDQvdC10LvRjCDQvtC/0LXRgNCw0YLQvtGA0LAsINC90LDQu9Cw0YjRgtGD0LLQsNC90L3RjyDQsNC00LzRltC90ZbRgdGC0YDQsNGC0L7RgNCwLCDQttGD0YDQvdCw0Lsg0ZYg0LfQstGW0YLQuCIgIlR5cGVTY3JpcHQsIFJlYWN0IChTUEEpIiAiQnJvd3NlciIKCiAgICAgICAgICAgIGFwaSA9IGNvbnRhaW5lciAi0KHQoNCd0J4gQVBJIiAi0JvQvtCz0ZbQutCwINC/0YDQtdGG0LXQtNC10L3RgtGW0LIgVUMtMDEuLi5VQy0wNSwgVUMtMDcuLi5VQy0xMSwg0LDQstGC0L7RgNC40LfQsNGG0ZbRjyDQt9Cw0L/QuNGC0ZbQsiwg0LTQvtGB0YLQsNCy0LrQsCDRgdC/0L7QstGW0YnQtdC90Ywg0L3QsCDQv9Cw0L3QtdC70YwiICJQeXRob24sIEZhc3RBUEkiIHsKCiAgICAgICAgICAgICAgICBncm91cCAi0KjQsNGAINC/0YDQtdC00YHRgtCw0LLQu9C10L3QvdGPIiB7CiAgICAgICAgICAgICAgICAgICAgYXV0aEZpbHRlciA9IGNvbXBvbmVudCAi0KTRltC70YzRgtGAINCw0LLRgtC10L3RgtC40YTRltC60LDRhtGW0ZciICLQn9C10YDQtdCy0ZbRgNGP0ZQg0YLQvtC60LXQvSBPSURDINGWINC/0YDQsNCy0L4g0YDQvtC70ZYgKFVDLTAxLCBRUi0wMykiICJGYXN0QVBJIGRlcGVuZGVuY3ksIFB5SldUIgogICAgICAgICAgICAgICAgICAgIGFsZXJ0Q3RsID0gY29tcG9uZW50ICLQmtC+0L3RgtGA0L7Qu9C10YAg0YHQv9C+0LLRltGJ0LXQvdGMIiAi0JfQsNC/0LjRgtC4INCy0LXRgNC40YTRltC60LDRhtGW0ZcsINC/0LXRgNC10LPQu9GP0LTRgyDQtNC+0LrQsNC30YMg0Lkg0LXRgdC60LDQu9Cw0YbRltGXIChVQy0wNy4uLlVDLTA5KSIgIkZhc3RBUEkgcm91dGVyIgogICAgICAgICAgICAgICAgICAgIGNvbmZpZ0N0bCA9IGNvbXBvbmVudCAi0JrQvtC90YLRgNC+0LvQtdGAINC60L7QvdGE0ZbQs9GD0YDQsNGG0ZbRlyIgItCa0LDQvNC10YDQuCwg0LfQvtC90LgsINC/0L7RgNC+0LPQuCwg0YDQvtC70ZYgKFVDLTAyLi4uVUMtMDUpIiAiRmFzdEFQSSByb3V0ZXIiCiAgICAgICAgICAgICAgICAgICAgcmVwb3J0Q3RsID0gY29tcG9uZW50ICLQmtC+0L3RgtGA0L7Qu9C10YAg0LbRg9GA0L3QsNC70YMg0Lkg0LfQstGW0YLRltCyIiAi0JbRg9GA0L3QsNC7INGW0L3RhtC40LTQtdC90YLRltCyINGWINC30LLRltGC0Lgg0LfQsCDQv9C10YDRltC+0LQgKFVDLTEwLCBVQy0xMSkiICJGYXN0QVBJIHJvdXRlciIKICAgICAgICAgICAgICAgICAgICB3c0dhdGV3YXkgPSBjb21wb25lbnQgIldlYlNvY2tldC3RiNC70Y7QtyDQv9Cw0L3QtdC70ZYiICLQndCw0LTRgdC40LvQsNGUINC90LAg0L/QsNC90LXQu9GMINC90L7QstGWINGB0L/QvtCy0ZbRidC10L3QvdGPINC5INGB0YLQsNGC0YPRgdC4IChGUi0wNykiICJGYXN0QVBJIFdlYlNvY2tldCIKICAgICAgICAgICAgICAgIH0KCiAgICAgICAgICAgICAgICBncm91cCAi0KjQsNGAINC30LDRgdGC0L7RgdGD0L3QutGDINC5INC00L7QvNC10L3RgyIgewogICAgICAgICAgICAgICAgICAgIHZlcmlmeU1nciA9IGNvbXBvbmVudCAi0JrQtdGA0YPQstCw0L3QvdGPINCy0LXRgNC40YTRltC60LDRhtGW0ZTRjiIgItCh0YbQtdC90LDRgNGW0ZcgVUMtMDcsIFVDLTA4OyDQtNC+0LzQtdC90L3RliDQutC70LDRgdC4INCh0L/QvtCy0ZbRidC10L3QvdGPLCDQktC10YDQuNGE0ZbQutCw0YbRltGPIiAiUHl0aG9uLdC80L7QtNGD0LvRjCIKICAgICAgICAgICAgICAgICAgICBlc2NhbGF0aW9uTWdyID0gY29tcG9uZW50ICLQmtC10YDRg9Cy0LDQvdC90Y8g0LXRgdC60LDQu9Cw0YbRltGU0Y4iICLQodGG0LXQvdCw0YDRltC5IFVDLTA5OiDQv9C+0LLRgtC+0YDQuCDQtNC+0YHRgtCw0LLQutC4INCyINC80LXQttCw0YUgMTAg0YE7INC60LvQsNGBINCV0YHQutCw0LvQsNGG0ZbRjyIgIlB5dGhvbi3QvNC+0LTRg9C70YwiCiAgICAgICAgICAgICAgICAgICAgY29uZmlnU3ZjID0gY29tcG9uZW50ICLQodC10YDQstGW0YEg0LrQvtC90YTRltCz0YPRgNCw0YbRltGXIiAi0JfQvNGW0L3QuCDQutCw0LzQtdGALCDQt9C+0L0sINC/0L7RgNC+0LPRltCyINGWINGA0L7Qu9C10Lkg0ZbQtyDQt9Cw0L/QuNGB0L7QvCDQsNGD0LTQuNGC0YMgKFFSLTA0KSIgIlB5dGhvbi3QvNC+0LTRg9C70YwiCiAgICAgICAgICAgICAgICAgICAgcmVwb3J0U3ZjID0gY29tcG9uZW50ICLQodC10YDQstGW0YEg0LbRg9GA0L3QsNC70YMg0Lkg0LfQstGW0YLRltCyIiAi0JLQuNCx0ZbRgNC60LAg0ZbQvdGG0LjQtNC10L3RgtGW0LIg0ZYg0LDQs9GA0LXQs9GD0LLQsNC90L3RjyDQt9CwINC/0LXRgNGW0L7QtCIgIlB5dGhvbi3QvNC+0LTRg9C70YwiCiAgICAgICAgICAgICAgICB9CgogICAgICAgICAgICAgICAgZ3JvdXAgItCo0LDRgCDRltC90YTRgNCw0YHRgtGA0YPQutGC0YPRgNC4IiB7CiAgICAgICAgICAgICAgICAgICAgcmVwb3MgPSBjb21wb25lbnQgItCg0LXQv9C+0LfQuNGC0L7RgNGW0ZcgTXlTUUwiICLQoNC10LDQu9GW0LfRg9GO0YLRjCDQhtCg0LXQv9C+0LfQuNGC0L7RgNGW0LnQodC/0L7QstGW0YnQtdC90YwsINCG0KDQtdC/0L7Qt9C40YLQvtGA0ZbQudCT0YDRg9C/0KDQtdCw0LPRg9Cy0LDQvdC90Y8g0YLQsCDRgNC10L/QvtC30LjRgtC+0YDRltGXINC60L7QvdGE0ZbQs9GD0YDQsNGG0ZbRlyAo0L/QsNGC0LXRgNC9IFJlcG9zaXRvcnkpIiAiU1FMQWxjaGVteSIKICAgICAgICAgICAgICAgICAgICBldmlkZW5jZUFkYXB0ZXIgPSBjb21wb25lbnQgItCQ0LTQsNC/0YLQtdGAINGB0YXQvtCy0LjRidCwINC00L7QutCw0LfRltCyIiAi0KDQtdCw0LvRltC30YPRlCDQhtCh0YXQvtCy0LjRidC10JTQvtC60LDQt9GW0LI6INGH0LjRgtCw0ZQsINGA0L7Qt9GI0LjRhNGA0L7QstGD0ZQg0YTRgNCw0LPQvNC10L3RgiDRliDQv9C10YDQtdCy0ZbRgNGP0ZQgc2hhMjU2ICjQv9Cw0YLQtdGA0L0gQWRhcHRlcikiICJQeXRob24sIGJvdG8zLCBjcnlwdG9ncmFwaHkiCiAgICAgICAgICAgICAgICAgICAgbm90aWZ5QWRhcHRlciA9IGNvbXBvbmVudCAi0JDQtNCw0L/RgtC10YAg0YHQtdGA0LLRltGB0YMg0YHQv9C+0LLRltGJ0LXQvdGMIiAi0KDQtdCw0LvRltC30YPRlCDQhtCh0L/QvtCy0ZbRidC10L3QvdGP0JPRgNGD0L/QuDog0LLQuNC60LvQuNC6IEFQSSDRgdC10YDQstGW0YHRgyDRgdC/0L7QstGW0YnQtdC90YwgKNC/0LDRgtC10YDQvSBBZGFwdGVyKSIgIlB5dGhvbiwgaHR0cHgiCiAgICAgICAgICAgICAgICAgICAgZXZlbnRBZGFwdGVyID0gY29tcG9uZW50ICLQkNC00LDQv9GC0LXRgCDQv9C+0LTRltC5IiAi0J7RgtGA0LjQvNGD0ZQg0L/QvtC00ZbRlyDQvdC+0LLQuNGFINGB0L/QvtCy0ZbRidC10L3RjCwg0L/Rg9Cx0LvRltC60YPRlCDQt9C80ZbQvdC4INC60L7QvdGE0ZbQs9GD0YDQsNGG0ZbRlyIgIlB5dGhvbiwgcmVkaXMtcHkiCiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgIH0KCiAgICAgICAgICAgIGFuYWx5emVyID0gY29udGFpbmVyICLQodC10YDQstGW0YEg0LDQvdCw0LvRltC30YMg0LLRltC00LXQviIgItCf0YDQuNC50LzQsNGUINCy0ZbQtNC10L7Qv9C+0YLQvtC60LgsINC+0LHQvNC10LbRg9GUINC60LDQtNGA0Lgg0LfQvtC90LDQvNC4LCDRgNC+0LfQv9GW0LfQvdCw0ZQg0L7QsSfRlNC60YLQuCwg0YTQvtGA0LzRg9GUINGB0L/QvtCy0ZbRidC10L3QvdGPINC5INCy0ZbQtNC10L7QtNC+0LrQsNC3IChVQy0wNikiICJQeXRob24sIE9wZW5DViwgUHlUb3JjaCAoWU9MTyksIENVREEiCgogICAgICAgICAgICBkYiA9IGNvbnRhaW5lciAi0JHQsNC30LAg0LTQsNC90LjRhSBzcm5vIiAiMTIg0YLQsNCx0LvQuNGG0Ywg0JvQoCDihJYgNDogcm9sZSwgYXBwX3VzZXIsIGNhbWVyYSwgZGV0ZWN0aW9uX3pvbmUsIG9iamVjdF9jYXRlZ29yeSwgem9uZV90aHJlc2hvbGQsIGFsZXJ0LCB2aWRlb19ldmlkZW5jZSwgdmVyaWZpY2F0aW9uLCByZXNwb25zZV9ncm91cCwgZXNjYWxhdGlvbiwgYXVkaXRfcmVjb3JkIiAiTXlTUUwgOC4wIiAiRGF0YWJhc2UiCgogICAgICAgICAgICBldmlkZW5jZSA9IGNvbnRhaW5lciAi0KHRhdC+0LLQuNGJ0LUg0LLRltC00LXQvtC00L7QutCw0LfRltCyIiAi0JfQsNGI0LjRhNGA0L7QstCw0L3RliDQstGW0LTQtdC+0YTRgNCw0LPQvNC10L3RgtC4INC5INC60LDQtNGA0Lgg0Lcg0LLQuNC00ZbQu9C10L3QuNC8INC+0LEn0ZTQutGC0L7QvCIgIk1pbklPIChTMy3RgdGD0LzRltGB0L3QtSksIEFFUy0yNTYtR0NNIiAiRGF0YWJhc2UiCgogICAgICAgICAgICBicm9rZXIgPSBjb250YWluZXIgItCR0YDQvtC60LXRgCDQv9C+0LTRltC5IiAi0J/QvtGC0L7QutC4INC/0L7QtNGW0LkgwqvRgdC/0L7QstGW0YnQtdC90L3RjyDRgdGC0LLQvtGA0LXQvdC+wrsg0YLQsCDCq9C60L7QvdGE0ZbQs9GD0YDQsNGG0ZbRjiDQt9C80ZbQvdC10L3QvsK7IiAiUmVkaXMgU3RyZWFtcyIgIlF1ZXVlIgogICAgICAgIH0KCiAgICAgICAgLy8g0KDRltCy0LXQvdGMIDEgLSDRgdC40YHRgtC10LzQvdC40Lkg0LrQvtC90YLQtdC60YHRgiAo0LHQtdC3INGC0LXRhdC90L7Qu9C+0LPRltC5KQogICAgICAgIG9wZXJhdG9yIC0+IHNybm8gItCe0YLRgNC40LzRg9GUINGB0L/QvtCy0ZbRidC10L3QvdGPLCDQv9C10YDQtdCy0ZbRgNGP0ZQg0ZfRhSDRliDQtdGB0LrQsNC70Y7RlCDRltC90YbQuNC00LXQvdGC0LgiCiAgICAgICAgYWRtaW4gLT4gc3JubyAi0J3QsNC70LDRiNGC0L7QstGD0ZQg0LrQsNC80LXRgNC4LCDQt9C+0L3QuCwg0L/QvtGA0L7Qs9C4INC5INGA0L7Qu9GWIgogICAgICAgIGhlYWQgLT4gc3JubyAi0J/QtdGA0LXQs9C70Y/QtNCw0ZQg0LbRg9GA0L3QsNC7INGW0L3RhtC40LTQtdC90YLRltCyINGWINC30LLRltGC0LgiCiAgICAgICAgc3JubyAtPiB2bXMgItCe0YLRgNC40LzRg9GUINCy0ZbQtNC10L7Qv9C+0YLQvtC60Lgg0LrQsNC80LXRgCIKICAgICAgICBzcm5vIC0+IHNzbyAi0J/QtdGA0LXQstGW0YDRj9GUINC+0LHQu9GW0LrQvtCy0ZYg0LTQsNC90ZYg0LrQvtGA0LjRgdGC0YPQstCw0YfRltCyIgogICAgICAgIHNybm8gLT4gbm90aWZ5ICLQndCw0LTRgdC40LvQsNGUINC/0L7QstGW0LTQvtC80LvQtdC90L3RjyDQv9GA0L4g0L/RltC00YLQstC10YDQtNC20LXQvdGWINGW0L3RhtC40LTQtdC90YLQuCIKICAgICAgICBub3RpZnkgLT4gcmVzcG9uc2VUZWFtICLQlNC+0YHRgtCw0LLQu9GP0ZQg0L/QvtCy0ZbQtNC+0LzQu9C10L3QvdGPINC/0YDQviDRltC90YbQuNC00LXQvdGCIgoKICAgICAgICAvLyDQoNGW0LLQtdC90YwgMiAtINC60L7QvdGC0LXQudC90LXRgNC4CiAgICAgICAgb3BlcmF0b3IgLT4gd2ViICLQn9C10YDQtdCy0ZbRgNGP0ZQg0Lkg0LXRgdC60LDQu9GO0ZQg0YHQv9C+0LLRltGJ0LXQvdC90Y8iICJIVFRQUyIKICAgICAgICBhZG1pbiAtPiB3ZWIgItCd0LDQu9Cw0YjRgtC+0LLRg9GUINGB0LjRgdGC0LXQvNGDIiAiSFRUUFMiCiAgICAgICAgaGVhZCAtPiB3ZWIgItCf0LXRgNC10LPQu9GP0LTQsNGUINC20YPRgNC90LDQuyDRliDQt9Cy0ZbRgtC4IiAiSFRUUFMiCiAgICAgICAgd2ViIC0+IHNzbyAi0J/QtdGA0LXQvdCw0L/RgNCw0LLQu9GP0ZQg0LrQvtGA0LjRgdGC0YPQstCw0YfQsCDQvdCwINCy0YXRltC0IiAiT0lEQy9IVFRQUyIKICAgICAgICB3ZWIgLT4gYXBpICLQktC40LrQu9C40LrQsNGUIEFQSSDQtyDRgtC+0LrQtdC90L7QvCwg0L7RgtGA0LjQvNGD0ZQg0YHQv9C+0LLRltGJ0LXQvdC90Y8iICJKU09OL0hUVFBTLCBXZWJTb2NrZXQiCiAgICAgICAgYXBpIC0+IHNzbyAi0J7RgtGA0LjQvNGD0ZQg0LrQu9GO0YfRliDQv9C10YDQtdCy0ZbRgNC60Lgg0YLQvtC60LXQvdGW0LIiICJPSURDL0hUVFBTIChKV0tTKSIKICAgICAgICBhcGkgLT4gZGIgItCn0LjRgtCw0ZQg0Lkg0LfQsNC/0LjRgdGD0ZQg0LTQsNC90ZYiICJTUUwvVENQIgogICAgICAgIGFwaSAtPiBldmlkZW5jZSAi0KfQuNGC0LDRlCDQstGW0LTQtdC+0LTQvtC60LDQt9C4IiAiUzMgQVBJL0hUVFBTIgogICAgICAgIGFwaSAtPiBicm9rZXIgItCe0YLRgNC40LzRg9GUINC/0L7QtNGW0Zcg0YHQv9C+0LLRltGJ0LXQvdGMLCDQv9GD0LHQu9GW0LrRg9GUINC30LzRltC90Lgg0LrQvtC90YTRltCz0YPRgNCw0YbRltGXIiAiUmVkaXMgU3RyZWFtcyIgIkFzeW5jIgogICAgICAgIGFwaSAtPiBub3RpZnkgItCd0LDQtNGB0LjQu9Cw0ZQg0L/QvtCy0ZbQtNC+0LzQu9C10L3QvdGPINCz0YDRg9C/0ZYg0YDQtdCw0LPRg9Cy0LDQvdC90Y8iICJKU09OL0hUVFBTIgogICAgICAgIGFuYWx5emVyIC0+IHZtcyAi0J7RgtGA0LjQvNGD0ZQg0LLRltC00LXQvtC/0L7RgtC+0LrQuCIgIlJUU1AvT05WSUYiCiAgICAgICAgYW5hbHl6ZXIgLT4gZGIgItCn0LjRgtCw0ZQg0LrQvtC90YTRltCz0YPRgNCw0YbRltGOINC30L7QvSDRliDQv9C+0YDQvtCz0ZbQsiwg0LfQsNC/0LjRgdGD0ZQg0YHQv9C+0LLRltGJ0LXQvdC90Y8iICJTUUwvVENQIgogICAgICAgIGFuYWx5emVyIC0+IGV2aWRlbmNlICLQl9Cw0L/QuNGB0YPRlCDQt9Cw0YjQuNGE0YDQvtCy0LDQvdGWINCy0ZbQtNC10L7RhNGA0LDQs9C80LXQvdGC0LgiICJTMyBBUEkvSFRUUFMiCiAgICAgICAgYW5hbHl6ZXIgLT4gYnJva2VyICLQn9GD0LHQu9GW0LrRg9GUINC/0L7QtNGW0Zcg0YHQv9C+0LLRltGJ0LXQvdGMLCDQvtGC0YDQuNC80YPRlCDQt9C80ZbQvdC4INC60L7QvdGE0ZbQs9GD0YDQsNGG0ZbRlyIgIlJlZGlzIFN0cmVhbXMiICJBc3luYyIKCiAgICAgICAgLy8g0KDRltCy0LXQvdGMIDMgLSDQutC+0LzQv9C+0L3QtdC90YLQuCDQodCg0J3QniBBUEkKICAgICAgICB3ZWIgLT4gYXV0aEZpbHRlciAi0J3QsNC00YHQuNC70LDRlCDQt9Cw0L/QuNGC0Lgg0Lcg0YLQvtC60LXQvdC+0Lwg0LTQvtGB0YLRg9C/0YMiICJKU09OL0hUVFBTIgogICAgICAgIHdlYiAtPiB3c0dhdGV3YXkgItCi0YDQuNC80LDRlCDQtyfRlNC00L3QsNC90L3RjyDQv9Cw0L3QtdC70ZYiICJXZWJTb2NrZXQvVExTIgogICAgICAgIGF1dGhGaWx0ZXIgLT4gc3NvICLQntGC0YDQuNC80YPRlCDQstGW0LTQutGA0LjRgtGWINC60LvRjtGH0ZYiICJPSURDL0hUVFBTIChKV0tTKSIKICAgICAgICBhdXRoRmlsdGVyIC0+IGFsZXJ0Q3RsICLQn9C10YDQtdC00LDRlCDQt9Cw0L/QuNGCINC+0L/QtdGA0LDRgtC+0YDQsCIKICAgICAgICBhdXRoRmlsdGVyIC0+IGNvbmZpZ0N0bCAi0J/QtdGA0LXQtNCw0ZQg0LfQsNC/0LjRgiDQsNC00LzRltC90ZbRgdGC0YDQsNGC0L7RgNCwIgogICAgICAgIGF1dGhGaWx0ZXIgLT4gcmVwb3J0Q3RsICLQn9C10YDQtdC00LDRlCDQt9Cw0L/QuNGCINC60LXRgNGW0LLQvdC40LrQsCIKICAgICAgICBhbGVydEN0bCAtPiB2ZXJpZnlNZ3IgItCS0LjQutC70LjQutCw0ZQgVUMtMDcsIFVDLTA4IgogICAgICAgIGFsZXJ0Q3RsIC0+IGVzY2FsYXRpb25NZ3IgItCS0LjQutC70LjQutCw0ZQgVUMtMDkiCiAgICAgICAgY29uZmlnQ3RsIC0+IGNvbmZpZ1N2YyAi0JLQuNC60LvQuNC60LDRlCBVQy0wMi4uLlVDLTA1IgogICAgICAgIHJlcG9ydEN0bCAtPiByZXBvcnRTdmMgItCS0LjQutC70LjQutCw0ZQgVUMtMTAsIFVDLTExIgogICAgICAgIHZlcmlmeU1nciAtPiByZXBvcyAi0KfQuNGC0LDRlCDQuSDQt9Cx0LXRgNGW0LPQsNGUINCw0LPRgNC10LPQsNGCIMKr0KHQv9C+0LLRltGJ0LXQvdC90Y/CuyIKICAgICAgICB2ZXJpZnlNZ3IgLT4gZXZpZGVuY2VBZGFwdGVyICLQntGC0YDQuNC80YPRlCDQstGW0LTQtdC+0YTRgNCw0LPQvNC10L3RgiIKICAgICAgICBlc2NhbGF0aW9uTWdyIC0+IHJlcG9zICLQp9C40YLQsNGUINGB0L/QvtCy0ZbRidC10L3QvdGPINC5INCz0YDRg9C/0YMsINC30LHQtdGA0ZbQs9Cw0ZQg0LXRgdC60LDQu9Cw0YbRltGOIgogICAgICAgIGVzY2FsYXRpb25NZ3IgLT4gbm90aWZ5QWRhcHRlciAi0J3QsNC00YHQuNC70LDRlCDQv9C+0LLRltC00L7QvNC70LXQvdC90Y8g0LPRgNGD0L/RliIKICAgICAgICBjb25maWdTdmMgLT4gcmVwb3MgItCX0LHQtdGA0ZbQs9Cw0ZQg0LrQvtC90YTRltCz0YPRgNCw0YbRltGOINC5INC30LDQv9C40YHQuCDQsNGD0LTQuNGC0YMiCiAgICAgICAgY29uZmlnU3ZjIC0+IGV2ZW50QWRhcHRlciAi0J/QvtCy0ZbQtNC+0LzQu9GP0ZQg0L/RgNC+INC30LzRltC90YMg0LrQvtC90YTRltCz0YPRgNCw0YbRltGXIiAiIiAiQXN5bmMiCiAgICAgICAgcmVwb3J0U3ZjIC0+IHJlcG9zICLQp9C40YLQsNGUINC20YPRgNC90LDQuyDQt9CwINC/0LXRgNGW0L7QtCIKICAgICAgICBldmVudEFkYXB0ZXIgLT4gd3NHYXRld2F5ICLQn9C10YDQtdC00LDRlCDQvdC+0LLQtSDRgdC/0L7QstGW0YnQtdC90L3RjyDQvdCwINC/0LDQvdC10LvRjCIgIiIgIkFzeW5jIgogICAgICAgIHJlcG9zIC0+IGRiICLQp9C40YLQsNGUINC5INC30LDQv9C40YHRg9GUINC00LDQvdGWIiAiU1FML1RDUCIKICAgICAgICBldmlkZW5jZUFkYXB0ZXIgLT4gZXZpZGVuY2UgItCn0LjRgtCw0ZQg0LfQsNGI0LjRhNGA0L7QstCw0L3QuNC5INGE0YDQsNCz0LzQtdC90YIiICJTMyBBUEkvSFRUUFMiCiAgICAgICAgbm90aWZ5QWRhcHRlciAtPiBub3RpZnkgItCd0LDQtNGB0LjQu9Cw0ZQg0L/QvtCy0ZbQtNC+0LzQu9C10L3QvdGPIiAiSlNPTi9IVFRQUyIKICAgICAgICBldmVudEFkYXB0ZXIgLT4gYnJva2VyICLQntGC0YDQuNC80YPRlCDQuSDQv9GD0LHQu9GW0LrRg9GUINC/0L7QtNGW0ZciICJSZWRpcyBTdHJlYW1zIiAiQXN5bmMiCgogICAgICAgIC8vINCg0L7Qt9Cz0L7RgNGC0LDQvdC90Y8KICAgICAgICBwcm9kID0gZGVwbG95bWVudEVudmlyb25tZW50ICJQcm9kdWN0aW9uIiB7CgogICAgICAgICAgICBkZXBsb3ltZW50Tm9kZSAi0KDQvtCx0L7Rh9CwINGB0YLQsNC90YbRltGPINGG0LXQvdGC0YDRgyDQvNC+0L3RltGC0L7RgNC40L3Qs9GDIiAiIiAiV2luZG93cyAxMSwg0LLQtdCxLdCx0YDQsNGD0LfQtdGAIENocm9taXVtIiB7CiAgICAgICAgICAgICAgICB3ZWJJbnN0ID0gY29udGFpbmVySW5zdGFuY2Ugd2ViCiAgICAgICAgICAgIH0KCiAgICAgICAgICAgIGRlcGxveW1lbnROb2RlICLQnNC10YDQtdC20LAg0LLRltC00LXQvtGB0L/QvtGB0YLQtdGA0LXQttC10L3QvdGPIiAiIiAiSVAt0LrQsNC80LXRgNC4LCDQvtC60YDQtdC80LAgVkxBTiIgewogICAgICAgICAgICAgICAgdm1zSW5zdCA9IHNvZnR3YXJlU3lzdGVtSW5zdGFuY2Ugdm1zCiAgICAgICAgICAgIH0KCiAgICAgICAgICAgIGRlcGxveW1lbnROb2RlICLQodC10YDQstC10YDQvdCwINC30LDQutC70LDQtNGDIiAiIiAi0JvQvtC60LDQu9GM0L3QsCDQvNC10YDQtdC20LAg0LfQsNC60LvQsNC00YMiIHsKCiAgICAgICAgICAgICAgICBkZXBsb3ltZW50Tm9kZSAi0KHQtdGA0LLQtdGAINC30LDRgdGC0L7RgdGD0L3QutGW0LIiICIiICJVYnVudHUgU2VydmVyIDI0LjA0IExUUywgRG9ja2VyIEVuZ2luZSIgewogICAgICAgICAgICAgICAgICAgIHByb3h5ID0gaW5mcmFzdHJ1Y3R1cmVOb2RlICLQl9Cy0L7RgNC+0YLQvdC40Lkg0L/RgNC+0LrRgdGWIiAiVExTLCDRgNC+0LfQtNCw0YfQsCBTUEEsINC80LDRgNGI0YDRg9GC0LjQt9Cw0YbRltGPIC9hcGkg0ZYgL3dzIiAibmdpbngiCiAgICAgICAgICAgICAgICAgICAgYXBpSW5zdCA9IGNvbnRhaW5lckluc3RhbmNlIGFwaQogICAgICAgICAgICAgICAgICAgIGJyb2tlckluc3QgPSBjb250YWluZXJJbnN0YW5jZSBicm9rZXIKICAgICAgICAgICAgICAgIH0KCiAgICAgICAgICAgICAgICBkZXBsb3ltZW50Tm9kZSAiR1BVLdGB0LXRgNCy0LXRgCDQsNC90LDQu9GW0LfRgyIgIiIgIlVidW50dSBTZXJ2ZXIgMjQuMDQgTFRTLCBOVklESUEgR1BVLCBEb2NrZXIgKyBOVklESUEgQ29udGFpbmVyIFRvb2xraXQiICIiICIyIiB7CiAgICAgICAgICAgICAgICAgICAgYW5hbHl6ZXJJbnN0ID0gY29udGFpbmVySW5zdGFuY2UgYW5hbHl6ZXIKICAgICAgICAgICAgICAgIH0KCiAgICAgICAgICAgICAgICBkZXBsb3ltZW50Tm9kZSAi0KHQtdGA0LLQtdGAINCx0LDQt9C4INC00LDQvdC40YUiICIiICJVYnVudHUgU2VydmVyIDI0LjA0IExUUyIgewogICAgICAgICAgICAgICAgICAgIGRlcGxveW1lbnROb2RlICLQodCa0JHQlCIgIiIgIk15U1FMIDguMCBDb21tdW5pdHkgU2VydmVyIiB7CiAgICAgICAgICAgICAgICAgICAgICAgIGRiSW5zdCA9IGNvbnRhaW5lckluc3RhbmNlIGRiCiAgICAgICAgICAgICAgICAgICAgfQogICAgICAgICAgICAgICAgfQoKICAgICAgICAgICAgICAgIGRlcGxveW1lbnROb2RlICLQodGF0L7QstC40YnQtSDQtNCw0L3QuNGFIiAiIiAiTkFTLCBSQUlEIDYsIE1pbklPIFNlcnZlciIgewogICAgICAgICAgICAgICAgICAgIGV2aWRlbmNlSW5zdCA9IGNvbnRhaW5lckluc3RhbmNlIGV2aWRlbmNlCiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgIH0KCiAgICAgICAgICAgIHdlYkluc3QgLT4gcHJveHkgItCX0LDQstCw0L3RgtCw0LbRg9GUIFNQQSwg0L3QsNC00YHQuNC70LDRlCDQt9Cw0L/QuNGC0Lgg0LkgV2ViU29ja2V0IiAiSFRUUFMvV1NTLCDQv9C+0YDRgiA0NDMiCiAgICAgICAgICAgIHByb3h5IC0+IGFwaUluc3QgItCf0LXRgNC10LTQsNGUINC30LDQv9C40YLQuCDQtNC+IEFQSSIgIkhUVFAsINC/0L7RgNGCIDgwMDAiCiAgICAgICAgfQogICAgfQoKICAgIHZpZXdzIHsKCiAgICAgICAgc3lzdGVtQ29udGV4dCBzcm5vICJDb250ZXh0IiAi0JTRltCw0LPRgNCw0LzQsCDRgdC40YHRgtC10LzQvdC+0LPQviDQutC+0L3RgtC10LrRgdGC0YMg0KHQoNCd0J4iIHsKICAgICAgICAgICAgaW5jbHVkZSAqCiAgICAgICAgICAgIGF1dG9MYXlvdXQgbHIKICAgICAgICB9CgogICAgICAgIGNvbnRhaW5lciBzcm5vICJDb250YWluZXJzIiAi0JTRltCw0LPRgNCw0LzQsCDQutC+0L3RgtC10LnQvdC10YDRltCyINCh0KDQndCeIiB7CiAgICAgICAgICAgIGluY2x1ZGUgKgogICAgICAgICAgICAvLyDQt9CyJ9GP0LfQvtC6INC/0L7QutCw0LfQsNC90L4g0L3QsCDQtNGW0LDQs9GA0LDQvNGWINC60L7QvdGC0LXQutGB0YLRgwogICAgICAgICAgICBleGNsdWRlIHJlbGF0aW9uc2hpcD09bm90aWZ5LT5yZXNwb25zZVRlYW0KICAgICAgICAgICAgYXV0b0xheW91dCB0YgogICAgICAgIH0KCiAgICAgICAgY29tcG9uZW50IGFwaSAiQ29tcG9uZW50cyIgItCU0ZbQsNCz0YDQsNC80LAg0LrQvtC80L/QvtC90LXQvdGC0ZbQsiDQutC+0L3RgtC10LnQvdC10YDQsCDQodCg0J3QniBBUEkiIHsKICAgICAgICAgICAgaW5jbHVkZSAqCiAgICAgICAgICAgIC8vINC30LIn0Y/Qt9C+0Log0L/QvtC60LDQt9Cw0L3QviDQvdCwINC00ZbQsNCz0YDQsNC80ZYg0LrQvtC90YLQtdC50L3QtdGA0ZbQsgogICAgICAgICAgICBleGNsdWRlIHJlbGF0aW9uc2hpcD09d2ViLT5zc28KICAgICAgICAgICAgYXV0b0xheW91dCB0YgogICAgICAgIH0KCiAgICAgICAgZHluYW1pYyBzcm5vICJVQzA5IiAi0JTQuNC90LDQvNGW0YfQvdCwINC00ZbQsNCz0YDQsNC80LAgVUMtMDkgwqvQldGB0LrQsNC70Y7QstCw0YLQuCDRltC90YbQuNC00LXQvdGCINCz0YDRg9C/0ZYg0YDQtdCw0LPRg9Cy0LDQvdC90Y/CuyIgewogICAgICAgICAgICBvcGVyYXRvciAtPiB3ZWIgItCd0LDRgtC40YHQutCw0ZQgwqvQldGB0LrQsNC70Y7QstCw0YLQuMK7INC00LvRjyDQv9GW0LTRgtCy0LXRgNC00LbQtdC90L7Qs9C+INGB0L/QvtCy0ZbRidC10L3QvdGPIgogICAgICAgICAgICB3ZWIgLT4gYXBpICLQndCw0LTRgdC40LvQsNGUINC30LDQv9C40YIg0L3QsCDQtdGB0LrQsNC70LDRhtGW0Y4g0Lcg0YLQvtC60LXQvdC+0LwiCiAgICAgICAgICAgIGFwaSAtPiBkYiAi0KfQuNGC0LDRlCDRgdC/0L7QstGW0YnQtdC90L3RjyDQtyDQstC10YDQuNGE0ZbQutCw0YbRltGU0Y4g0YLQsCDQsNC60YLQuNCy0L3RgyDQs9GA0YPQv9GDINGA0LXQsNCz0YPQstCw0L3QvdGPIgogICAgICAgICAgICBhcGkgLT4gZGIgItCX0LHQtdGA0ZbQs9Cw0ZQg0LXRgdC60LDQu9Cw0YbRltGOINC30ZYg0YHRgtCw0YLRg9GB0L7QvCBwZW5kaW5nIgogICAgICAgICAgICBhcGkgLT4gbm90aWZ5ICLQndCw0LTRgdC40LvQsNGUINC/0L7QstGW0LTQvtC80LvQtdC90L3RjyDQs9GA0YPQv9GWICjQv9C+0LLRgtC+0YDQuCDQtNC+IDEwINGBKSIKICAgICAgICAgICAgbm90aWZ5IC0+IHJlc3BvbnNlVGVhbSAi0JTQvtGB0YLQsNCy0LvRj9GUINC/0L7QstGW0LTQvtC80LvQtdC90L3RjyDQv9GA0L4g0ZbQvdGG0LjQtNC10L3RgiIKICAgICAgICAgICAgYXBpIC0+IGRiICLQpNGW0LrRgdGD0ZQg0YHRgtCw0YLRg9GBINC00L7RgdGC0LDQstC60LggZGVsaXZlcmVkINGWINGH0LDRgSDQvdCw0LTRgdC40LvQsNC90L3RjyIKICAgICAgICAgICAgYXV0b0xheW91dCBscgogICAgICAgIH0KCiAgICAgICAgZGVwbG95bWVudCBzcm5vIHByb2QgIkRlcGxveW1lbnQiICLQlNGW0LDQs9GA0LDQvNCwINGA0L7Qt9Cz0L7RgNGC0LDQvdC90Y8sINGB0LXRgNC10LTQvtCy0LjRidC1IFByb2R1Y3Rpb24iIHsKICAgICAgICAgICAgaW5jbHVkZSAqCiAgICAgICAgICAgIC8vINC30LDQv9C40YLQuCDQstGW0LQg0LHRgNCw0YPQt9C10YDQsCDQv9GA0L7RhdC+0LTRj9GC0Ywg0YfQtdGA0LXQtyDQt9Cy0L7RgNC+0YLQvdC40Lkg0L/RgNC+0LrRgdGWCiAgICAgICAgICAgIGV4Y2x1ZGUgcmVsYXRpb25zaGlwPT13ZWJJbnN0LT5hcGlJbnN0CiAgICAgICAgICAgIGF1dG9MYXlvdXQgbHIKICAgICAgICB9CgogICAgICAgIHN0eWxlcyB7CiAgICAgICAgICAgIGVsZW1lbnQgIkVsZW1lbnQiIHsKICAgICAgICAgICAgICAgIGNvbG9yICNmZmZmZmYKICAgICAgICAgICAgfQogICAgICAgICAgICBlbGVtZW50ICJQZXJzb24iIHsKICAgICAgICAgICAgICAgIHNoYXBlIFBlcnNvbgogICAgICAgICAgICAgICAgYmFja2dyb3VuZCAjMDg0MjdiCiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAiU29mdHdhcmUgU3lzdGVtIiB7CiAgICAgICAgICAgICAgICBiYWNrZ3JvdW5kICMxMTY4YmQKICAgICAgICAgICAgfQogICAgICAgICAgICBlbGVtZW50ICJFeHRlcm5hbCIgewogICAgICAgICAgICAgICAgYmFja2dyb3VuZCAjOGI4YjhiCiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAiQ29udGFpbmVyIiB7CiAgICAgICAgICAgICAgICBiYWNrZ3JvdW5kICM0MzhkZDUKICAgICAgICAgICAgfQogICAgICAgICAgICBlbGVtZW50ICJCcm93c2VyIiB7CiAgICAgICAgICAgICAgICBzaGFwZSBXZWJCcm93c2VyCiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAiRGF0YWJhc2UiIHsKICAgICAgICAgICAgICAgIHNoYXBlIEN5bGluZGVyCiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAiUXVldWUiIHsKICAgICAgICAgICAgICAgIHNoYXBlIFBpcGUKICAgICAgICAgICAgfQogICAgICAgICAgICBlbGVtZW50ICJDb21wb25lbnQiIHsKICAgICAgICAgICAgICAgIGJhY2tncm91bmQgIzg1YmJmMAogICAgICAgICAgICAgICAgY29sb3IgIzAwMDAwMAogICAgICAgICAgICB9CiAgICAgICAgICAgIGVsZW1lbnQgIkluZnJhc3RydWN0dXJlIE5vZGUiIHsKICAgICAgICAgICAgICAgIGJhY2tncm91bmQgI2U1ZTVlNQogICAgICAgICAgICAgICAgY29sb3IgIzAwMDAwMAogICAgICAgICAgICB9CiAgICAgICAgICAgIHJlbGF0aW9uc2hpcCAiUmVsYXRpb25zaGlwIiB7CiAgICAgICAgICAgICAgICBzdHlsZSBkYXNoZWQKICAgICAgICAgICAgfQogICAgICAgICAgICByZWxhdGlvbnNoaXAgIkFzeW5jIiB7CiAgICAgICAgICAgICAgICBzdHlsZSBkb3R0ZWQKICAgICAgICAgICAgfQogICAgICAgIH0KICAgIH0KfQ==",
+    "structurizr.inspection.info" : "0",
+    "structurizr.inspection.ignore" : "0",
+    "structurizr.inspection.warning" : "0"
+  },
+  "views" : {
+    "componentViews" : [ {
+      "automaticLayout" : {
+        "edgeSeparation" : 50,
+        "nodeSeparation" : 50,
+        "rankDirection" : "TopBottom",
+        "rankSeparation" : 100,
+        "vertices" : true
+      },
+      "containerId" : "10",
+      "description" : "Діаграма компонентів контейнера СРНО API",
+      "elements" : [ {
+        "id" : "6",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "7",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "9",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "11",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "12",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "13",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "14",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "15",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "16",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "17",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "18",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "19",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "20",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "21",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "22",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "23",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "25",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "26",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "27",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "externalContainerBoundariesVisible" : false,
+      "key" : "Components",
+      "name" : "Component View: СРНО - СРНО API",
+      "order" : 3,
+      "relationships" : [ {
+        "id" : "49"
+      }, {
+        "id" : "50"
+      }, {
+        "id" : "51"
+      }, {
+        "id" : "52"
+      }, {
+        "id" : "53"
+      }, {
+        "id" : "54"
+      }, {
+        "id" : "55"
+      }, {
+        "id" : "56"
+      }, {
+        "id" : "57"
+      }, {
+        "id" : "58"
+      }, {
+        "id" : "59"
+      }, {
+        "id" : "60"
+      }, {
+        "id" : "61"
+      }, {
+        "id" : "62"
+      }, {
+        "id" : "63"
+      }, {
+        "id" : "64"
+      }, {
+        "id" : "65"
+      }, {
+        "id" : "66"
+      }, {
+        "id" : "67"
+      }, {
+        "id" : "68"
+      }, {
+        "id" : "69"
+      }, {
+        "id" : "70"
+      } ]
+    } ],
+    "configuration" : {
+      "styles" : {
+        "elements" : [ {
+          "shape" : "WebBrowser",
+          "tag" : "Browser"
+        }, {
+          "background" : "#85bbf0",
+          "color" : "#000000",
+          "tag" : "Component"
+        }, {
+          "background" : "#438dd5",
+          "tag" : "Container"
+        }, {
+          "shape" : "Cylinder",
+          "tag" : "Database"
+        }, {
+          "color" : "#ffffff",
+          "tag" : "Element"
+        }, {
+          "background" : "#8b8b8b",
+          "tag" : "External"
+        }, {
+          "background" : "#e5e5e5",
+          "color" : "#000000",
+          "tag" : "Infrastructure Node"
+        }, {
+          "background" : "#08427b",
+          "shape" : "Person",
+          "tag" : "Person"
+        }, {
+          "shape" : "Pipe",
+          "tag" : "Queue"
+        }, {
+          "background" : "#1168bd",
+          "tag" : "Software System"
+        } ],
+        "relationships" : [ {
+          "style" : "Dotted",
+          "tag" : "Async"
+        }, {
+          "style" : "Dashed",
+          "tag" : "Relationship"
+        } ]
+      },
+      "terminology" : { }
+    },
+    "containerViews" : [ {
+      "automaticLayout" : {
+        "edgeSeparation" : 50,
+        "nodeSeparation" : 50,
+        "rankDirection" : "TopBottom",
+        "rankSeparation" : 100,
+        "vertices" : true
+      },
+      "description" : "Діаграма контейнерів СРНО",
+      "elements" : [ {
+        "id" : "1",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "2",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "3",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "5",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "6",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "7",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "9",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "10",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "24",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "25",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "26",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "27",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "externalSoftwareSystemBoundariesVisible" : false,
+      "key" : "Containers",
+      "name" : "Container View: СРНО",
+      "order" : 2,
+      "relationships" : [ {
+        "id" : "35"
+      }, {
+        "id" : "36"
+      }, {
+        "id" : "37"
+      }, {
+        "id" : "38"
+      }, {
+        "id" : "39"
+      }, {
+        "id" : "40"
+      }, {
+        "id" : "41"
+      }, {
+        "id" : "42"
+      }, {
+        "id" : "43"
+      }, {
+        "id" : "44"
+      }, {
+        "id" : "45"
+      }, {
+        "id" : "46"
+      }, {
+        "id" : "47"
+      }, {
+        "id" : "48"
+      } ],
+      "softwareSystemId" : "8"
+    } ],
+    "deploymentViews" : [ {
+      "automaticLayout" : {
+        "edgeSeparation" : 50,
+        "nodeSeparation" : 50,
+        "rankDirection" : "LeftRight",
+        "rankSeparation" : 100,
+        "vertices" : true
+      },
+      "description" : "Діаграма розгортання, середовище Production",
+      "elements" : [ {
+        "id" : "71",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "72",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "73",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "74",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "75",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "76",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "77",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "78",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "80",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "82",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "83",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "86",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "87",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "88",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "91",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "92",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "environment" : "Production",
+      "key" : "Deployment",
+      "name" : "Deployment View: СРНО - Production",
+      "order" : 5,
+      "relationships" : [ {
+        "id" : "81"
+      }, {
+        "id" : "84"
+      }, {
+        "id" : "85"
+      }, {
+        "id" : "89"
+      }, {
+        "id" : "90"
+      }, {
+        "id" : "93"
+      }, {
+        "id" : "94"
+      }, {
+        "id" : "95"
+      }, {
+        "id" : "96"
+      } ],
+      "softwareSystemId" : "8"
+    } ],
+    "dynamicViews" : [ {
+      "automaticLayout" : {
+        "edgeSeparation" : 50,
+        "nodeSeparation" : 50,
+        "rankDirection" : "LeftRight",
+        "rankSeparation" : 100,
+        "vertices" : true
+      },
+      "description" : "Динамічна діаграма UC-09 «Ескалювати інцидент групі реагування»",
+      "elementId" : "8",
+      "elements" : [ {
+        "id" : "1",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "4",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "6",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "9",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "10",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "25",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "externalBoundariesVisible" : false,
+      "key" : "UC09",
+      "name" : "Dynamic View: СРНО",
+      "order" : 4,
+      "relationships" : [ {
+        "description" : "Натискає «Ескалювати» для підтвердженого сповіщення",
+        "id" : "35",
+        "order" : "1",
+        "response" : false
+      }, {
+        "description" : "Надсилає запит на ескалацію з токеном",
+        "id" : "39",
+        "order" : "2",
+        "response" : false
+      }, {
+        "description" : "Читає сповіщення з верифікацією та активну групу реагування",
+        "id" : "41",
+        "order" : "3",
+        "response" : false
+      }, {
+        "description" : "Зберігає ескалацію зі статусом pending",
+        "id" : "41",
+        "order" : "4",
+        "response" : false
+      }, {
+        "description" : "Надсилає повідомлення групі (повтори до 10 с)",
+        "id" : "44",
+        "order" : "5",
+        "response" : false
+      }, {
+        "description" : "Доставляє повідомлення про інцидент",
+        "id" : "34",
+        "order" : "6",
+        "response" : false
+      }, {
+        "description" : "Фіксує статус доставки delivered і час надсилання",
+        "id" : "41",
+        "order" : "7",
+        "response" : false
+      } ]
+    } ],
+    "systemContextViews" : [ {
+      "automaticLayout" : {
+        "edgeSeparation" : 50,
+        "nodeSeparation" : 50,
+        "rankDirection" : "LeftRight",
+        "rankSeparation" : 100,
+        "vertices" : true
+      },
+      "description" : "Діаграма системного контексту СРНО",
+      "elements" : [ {
+        "id" : "1",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "2",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "3",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "5",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "6",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "7",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "8",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "enterpriseBoundaryVisible" : true,
+      "key" : "Context",
+      "name" : "System Context View: СРНО",
+      "order" : 1,
+      "relationships" : [ {
+        "id" : "28"
+      }, {
+        "id" : "29"
+      }, {
+        "id" : "30"
+      }, {
+        "id" : "31"
+      }, {
+        "id" : "32"
+      }, {
+        "id" : "33"
+      } ],
+      "softwareSystemId" : "8"
+    } ]
+  }
+}
